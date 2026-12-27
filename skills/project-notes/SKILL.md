@@ -31,7 +31,15 @@ Notes state what is true now, for a reader who has never seen the chat.
 **During:** after each result, decision or mistake, update the file that owns the fact.
 **End:** re-read `START.md`. Is every line still true? Report what changed, what was checked, what the person must check, and the next step.
 
+## Save tokens
+The next agent should find what it needs by reading as little as possible.
+- `START.md` is the entry point: status, next step and a link to each file. Keep it under about 60 lines.
+- Read only `START.md`, `LESSONS.md` and the notes of the object you work on. Open other files when a link or the task needs them.
+- Search for a word before you read a long file. Read settings from model files with a script, not by opening the whole file.
+- Finished work is one line. Details stay in the object's notes.
+
 ## Writing rules
+These apply to every `.md` file in the private project repo.
 - **Edit in place.** Replace the old sentence. No "Update:" paragraphs, no history of edits.
 - **One owner per fact.** It lives in one file; others link to it. After a change, search every note for the old wording.
 - **Compress, never lose facts.** Keep numbers, dates, reasons and exact names; cut the story. Compare old and new before saving.
@@ -42,7 +50,7 @@ Notes state what is true now, for a reader who has never seen the chat.
 - No passwords, keys, printer access codes, serial numbers, IP addresses, home paths, customer details or photos of people.
 - Split a file by topic when it gets long (about 20 KB).
 
-A lesson row says what happened, why, and what to do instead. If a script can catch it next time, name the script.
+Add a lesson row for every mistake you made **or almost made**, in the same session. It says what happened, why, and what to do instead. If a script can catch it next time, name the script.
 
 ## Git
 1. Confirm you are in the private project repo and GitHub shows it as private. If it is public or unknown, stop and tell the person.
