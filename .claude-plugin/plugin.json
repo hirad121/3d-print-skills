@@ -1,0 +1,8 @@
+{
+  "name": "3d-print-skills",
+  "version": "0.1.0",
+  "description": "Stop repeating failed 3D prints: check the model, test the risky part small, and keep notes the next chat can use.",
+  "author": { "name": "Hirad" },
+  "license": "MIT",
+  "keywords": ["3d-printing", "fdm", "bambu-studio", "stl", "3mf", "notes"]
+}

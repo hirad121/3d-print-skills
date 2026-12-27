@@ -1,0 +1,12 @@
+{
+  "name": "3d-print-skills",
+  "owner": { "name": "Hirad" },
+  "description": "Skills that stop repeated failed 3D prints.",
+  "plugins": [
+    {
+      "name": "3d-print-skills",
+      "source": "./",
+      "description": "Check the model, test the risky part small, and keep notes the next chat can use."
+    }
+  ]
+}

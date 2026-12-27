@@ -1,0 +1,13 @@
+__pycache__/
+.env*
+# This repo holds rules only. Models, photos and archives belong in a private repo.
+*.3mf
+*.stl
+*.step
+*.stp
+*.gcode
+*.zip
+*.jpg
+*.jpeg
+*.png
+*.heic
