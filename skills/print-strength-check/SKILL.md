@@ -42,14 +42,16 @@ If you cannot run it, say so. Never estimate the numbers yourself.
 ## 4. Show the result
 Always show this table, one row per option. The tool prints it ready to copy:
 
-| Walls | Infill | Filament | Stress across layers | Safest spread (most) |
+| Walls | Infill | Filament | Stress across layers | Can open safely up to |
 |---|---|---|---|---|
 | 3 | 30% | 3.3 g | 23 MPa | 0.66 mm |
 
 Then, in plain words:
 - **Filament** comes from the slicer. If an option was not sliced, write "slice to see".
-- **Stress across layers:** how hard the layers are being pulled or slid apart. Lower is better.
-- **Safest spread:** the most the two arms of a clip may open, in total, before the stress reaches the careful limit. Below it is better; above it the part may crack. For a part that is pushed or pulled the column says **Safest load**, in N (10 N is about 1 kg).
+- **Stress across layers:** how hard the layers are being pulled or slid apart under the load you tested. Lower is better.
+- **Can open safely up to:** how far the two arms of a clip can open, in total, before the stress reaches the careful limit. **Higher is better.** It is an estimate, not a promise.
+- Do not mix it up with how far the real object opens the arms: that should be **well below** this number. 0 means it slides on freely; a little helps it grip; more than this number may crack it.
+- For a part that is pushed or pulled the column says **Can carry safely up to**, in N (10 N is about 1 kg). Higher is better.
 - If the verdict is RISKY or LIKELY BREAKS for the load they described, say so in a sentence under the table.
 - One recommendation, the weak spot, and: "Experimental: no real break test yet. Print one and test it."
 - If the options are within 12% of each other, say it is a tie and pick by filament or looks.

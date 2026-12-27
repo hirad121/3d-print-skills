@@ -291,8 +291,8 @@ def safest(loads, factor):
 
 def table(case, results):
     """Markdown table for the person, one row per option."""
-    name = "Safest spread" if all("move" in load for load in case["load"]) else "Safest load"
-    rows = [f"| Walls | Infill | Filament | Stress across layers | {name} (most) |", "|---|---|---|---|---|"]
+    name = "Can open safely up to" if all("move" in load for load in case["load"]) else "Can carry safely up to"
+    rows = [f"| Walls | Infill | Filament | Stress across layers | {name} |", "|---|---|---|---|---|"]
     for r in results:
         v = r["variant"]
         grams = f"{v['grams']:g} g" if "grams" in v else "slice to see"

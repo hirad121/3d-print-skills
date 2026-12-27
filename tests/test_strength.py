@@ -208,7 +208,8 @@ class StrengthTest(unittest.TestCase):
         good = {"variant": {"walls": 3, "infill": 30, "grams": 3.3}, "across": 23.5, "load_factor": 0.669, "verdict": "RISKY"}
         bad = {"variant": {"walls": 2, "infill": 15}, "across": 24.7, "load_factor": 0.6, "verdict": "UNRELIABLE"}
         rows = strength.table({"load": clip}, [good, bad]).splitlines()
-        self.assertIn("Safest spread", rows[0])
+        self.assertIn("Can open safely up to", rows[0])
+        self.assertIn("Can carry safely up to", strength.table({"load": [{"force": [0, 0, 1]}]}, [good]))
         self.assertEqual(rows[2], "| 3 | 30% | 3.3 g | 24 MPa | 0.66 mm |")
         self.assertEqual(rows[3], "| 2 | 15% | slice to see | not reliable | - |")
 
