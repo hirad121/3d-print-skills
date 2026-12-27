@@ -6,7 +6,7 @@ import pathlib
 import re
 import sys
 
-ALLOWED = {".md", ".py", ".json", ""}
+ALLOWED = {".md", ".py", ".json", ".svg", ""}
 SKIP = {".git", "__pycache__"}
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s#]+)[^)]*\)")
 PRIVATE = {
@@ -30,12 +30,14 @@ def check(root):
         if SKIP & set(name.parts) or not path.is_file():
             continue
         if path.suffix.lower() not in ALLOWED:
-            problems.append(f"{name}: only .md, .py and .json files belong here")
+            problems.append(f"{name}: only .md, .py, .json and .svg files belong here")
             continue
         text = path.read_text(encoding="utf-8")
         for label, pattern in PRIVATE.items():
             if re.search(pattern, text):
                 problems.append(f"{name}: looks like {label}")
+        if path.suffix == ".svg" and re.search(r"(?i)<script|<foreignObject|<image|\son\w+=|href=|url\(|<!ENTITY", text):
+            problems.append(f"{name}: an svg here is a plain drawing, no code or outside files")
         if path.suffix == ".md":
             for target in LINK.findall(text):
                 if "://" not in target and not (path.parent / target).exists():

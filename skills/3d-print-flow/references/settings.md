@@ -10,6 +10,15 @@ Order of trust: a proven profile for this spool, the spool label, the filament p
 - Tall, narrow or sharp-cornered parts: outer brim, 5-10 mm. Decide from base size **and** height, once.
 - Turn the part before adding support. Support marks the surface it touches.
 
+## Walls and infill
+![A cut through three parts: 3 walls with 100% infill, 3 walls with 30%, 2 walls with 15%](../assets/walls-infill.svg)
+
+- **Walls** are the solid lines around the outside of every layer, each about 0.42 mm wide with a 0.4 mm nozzle. 3 walls make a skin about 1.3 mm thick.
+- **Infill** is how full the inside is: 100% is solid, 30% is a grid that is mostly air, 15% is a wider grid.
+- Start with 2-3 walls and 15-30% infill. For more strength add walls before infill.
+- Clips and hooks often break where layers are pulled apart. They must slide on without force; more infill does not fix a bad fit. If the part is small and harmless, print one and test it.
+- When a beginner asks what these mean, show the picture or describe it: a cardboard box, where walls are the cardboard and infill is what is packed inside.
+
 ## Seam
 Every closed layer starts and ends somewhere, so ordinary walls always have a seam. White marks in the preview are seam markers, not defects.
 | Option | Use for |

@@ -132,6 +132,7 @@ class RepoTest(Base):
             "a.md": "C:" + "\\Users\\someone", "b.md": "/ho" + "me/someone", "c.md": "192.168" + ".1.20",
             "d.md": "me" + "@example.com", "e.md": "ghp" + "_" + "a" * 36, "f.md": "pass" + "word: hunter22",
             "g.md": "-----BEGIN " + "PRIVATE KEY", "h.md": "[x](gone.md)", "i.stl": "solid", "j.md": "AKIA" + "A" * 16,
+            "k.svg": "<svg onload='x'/>", "l.svg": "<svg><script/></svg>",
         }
         for name, text in seeds.items():
             (self.dir / name).write_text(text)

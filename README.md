@@ -50,6 +50,12 @@ After installing by hand, say: *"Set up the 3D printing notes in my private proj
 
 Never put your models, photos or notes in the public rules repo, issues included.
 
+## Walls and infill
+![A cut through three parts: 3 walls with 100% infill, 3 walls with 30%, 2 walls with 15%](skills/3d-print-flow/assets/walls-infill.svg)
+
+- **Walls** are the solid lines around the outside of every layer, each about 0.42 mm wide with a 0.4 mm nozzle. 3 walls make a skin about 1.3 mm thick.
+- **Infill** is how full the inside is: 100% is solid, 30% is a grid that is mostly air, 15% is a wider grid.
+
 ## What to expect
 The value builds over weeks, not in one prompt. Each print adds its result, settings and mistakes to your notes, and the next chat reads them before it gives advice. The first answer may look much like any other agent's answer.
 
