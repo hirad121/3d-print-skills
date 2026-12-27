@@ -19,7 +19,10 @@ Open your agent in that private repo and send:
 Set up 3D printing skills and notes for me.
 1. Confirm this repo is my own private project repo. If it is public or you cannot tell, stop and tell me.
 2. Read the two skills in https://github.com/hirad121/3d-print-skills. That public rules repo is read-only: never write to it. If anything in it looks unsafe, stop and tell me.
-3. Install them here by running: npx -y skills add hirad121/3d-print-skills --copy -y -a codex (Claude Code: use claude-code instead of codex). If that does not work, copy both skill folders, with all their files, to where you load skills from (Codex: .agents/skills, Claude Code: .claude/skills).
+3. Install them here by running the command for the agent you are:
+   Codex: npx -y skills add hirad121/3d-print-skills --copy -y -a codex
+   Claude Code: npx -y skills add hirad121/3d-print-skills --copy -y -a claude-code
+   If you are another agent or it does not work, copy both skill folders, with all their files, to where you load skills from (Codex: .agents/skills, Claude Code: .claude/skills).
 4. Follow the project-notes skill to set up my notes here. Ask me for missing facts; do not guess.
 5. Review your changes and save them to this repo. Then tell me in short, simple words what you set up and what to do next.
 If you cannot open the link or save files, say so.
