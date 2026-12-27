@@ -1,6 +1,6 @@
 {
   "name": "3d-print-skills",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Stop repeating failed 3D prints: check the model, test the risky part small, and keep notes the next chat can use.",
   "author": { "name": "Hirad" },
   "license": "MIT",

@@ -17,7 +17,7 @@ Example: a 10 x 10 x 30 mm post, fixed at the bottom, pulled up with 300 N (abou
 }
 ```
 - `model`: STL or 3MF with one object, path relative to the case file.
-- `variants`: `walls`, `infill` in %, `caps` = top and bottom layers. Fewer variants run faster.
+- `variants`: `walls`, `infill` in %, `caps` = top and bottom layers, and `grams` if known: the total the slicer shows for that option, support included. Leave it out if nobody sliced it; never estimate it. Fewer variants run faster.
 - `hold`: points that cannot move along `axes`. Hold enough that the part cannot slide or turn.
 - `load`: `force` in N (10 N is about 1 kg), or `move` in mm with `null` for a free direction, such as `[null, null, 0.5]` for a clip arm spread by 0.5 mm.
 - The result says at how many times this load the careful limit is reached: `0.7 x` means 70% of it.

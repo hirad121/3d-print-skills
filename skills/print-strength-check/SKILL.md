@@ -39,7 +39,22 @@ If you cannot run it, say so. Never estimate the numbers yourself.
 - Straight parts match known answers within 3-8%, curved edges within 12%. That is the math only; a real print can differ much more. Options closer than 12% are a tie.
 - Round every number, and give one recommendation.
 
-## 4. Test and record
+## 4. Show the result
+Always show this table, one row per option. The tool prints it ready to copy:
+
+| Walls | Infill | Filament | Stress across layers | Safest spread (most) |
+|---|---|---|---|---|
+| 3 | 30% | 3.3 g | 23 MPa | 0.66 mm |
+
+Then, in plain words:
+- **Filament** comes from the slicer. If an option was not sliced, write "slice to see".
+- **Stress across layers:** how hard the layers are being pulled or slid apart. Lower is better.
+- **Safest spread:** the most the two arms of a clip may open, in total, before the stress reaches the careful limit. Below it is better; above it the part may crack. For a part that is pushed or pulled the column says **Safest load**, in N (10 N is about 1 kg).
+- If the verdict is RISKY or LIKELY BREAKS for the load they described, say so in a sentence under the table.
+- One recommendation, the weak spot, and: "Experimental: no real break test yet. Print one and test it."
+- If the options are within 12% of each other, say it is a tie and pick by filament or looks.
+
+## 5. Test and record
 Tell the person how to test safely: eye protection, slow load, hands and face away from the part. Write every result in the notes, breaks and survivals: [BREAK_TESTS.md](assets/BREAK_TESTS.md). Real results are worth more than this tool; when they disagree, believe the print.
 
 ## What it ignores

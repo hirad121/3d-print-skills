@@ -200,6 +200,18 @@ class StrengthTest(unittest.TestCase):
         self.assertIn("not closed", out)
 
 
+    def test_table_for_the_person(self):
+        clip = [{"move": [None, None, 0.5]}, {"move": [None, None, -0.5]}]
+        self.assertEqual(strength.safest(clip, 0.669), "0.66 mm")
+        self.assertEqual(strength.safest([{"force": [0, 0, -300]}], 4.34), "1300 N")
+        self.assertEqual(strength.safest([{"force": [0, 0, 1]}, {"force": [0, 1, 0]}], 2.0), "2 x this load")
+        good = {"variant": {"walls": 3, "infill": 30, "grams": 3.3}, "across": 23.5, "load_factor": 0.669, "verdict": "RISKY"}
+        bad = {"variant": {"walls": 2, "infill": 15}, "across": 24.7, "load_factor": 0.6, "verdict": "UNRELIABLE"}
+        rows = strength.table({"load": clip}, [good, bad]).splitlines()
+        self.assertIn("Safest spread", rows[0])
+        self.assertEqual(rows[2], "| 3 | 30% | 3.3 g | 24 MPa | 0.66 mm |")
+        self.assertEqual(rows[3], "| 2 | 15% | slice to see | not reliable | - |")
+
     def test_example_in_the_guide_runs(self):
         guide = (pathlib.Path(strength.__file__).parents[1] / "references/case-file.md").read_text(encoding="utf-8")
         example = json.loads(guide.split("```json")[1].split("```")[0])

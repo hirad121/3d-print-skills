@@ -274,6 +274,35 @@ def analyse(case, triangles, voxels=120_000):
     return results
 
 
+def safest(loads, factor):
+    """The largest load or spread that stays at the careful limit, rounded down."""
+    vectors = [np.array([v or 0 for v in load.get("move", load.get("force"))], float) for load in loads]
+    unit = "mm" if all("move" in load for load in loads) else "N" if all("force" in load for load in loads) else ""
+    if unit == "mm" and len(vectors) == 2:
+        size = np.linalg.norm(vectors[0] - vectors[1])  # two arms: how far apart in total
+    elif unit and len(vectors) == 1:
+        size = np.linalg.norm(vectors[0])
+    else:
+        size, unit = 1, "x this load"
+    value = size * factor
+    step = 10.0 ** (np.floor(np.log10(value)) - 1)
+    return f"{np.floor(value / step + 1e-9) * step:.4g} {unit}"
+
+
+def table(case, results):
+    """Markdown table for the person, one row per option."""
+    name = "Safest spread" if all("move" in load for load in case["load"]) else "Safest load"
+    rows = [f"| Walls | Infill | Filament | Stress across layers | {name} (most) |", "|---|---|---|---|---|"]
+    for r in results:
+        v = r["variant"]
+        grams = f"{v['grams']:g} g" if "grams" in v else "slice to see"
+        sound = r["verdict"] != "UNRELIABLE"
+        stress = f"{r['across']:.0f} MPa" if sound else "not reliable"
+        most = safest(case["load"], r["load_factor"]) if sound and np.isfinite(r["load_factor"]) else "-"
+        rows.append(f"| {v['walls']} | {v['infill']}% | {grams} | {stress} | {most} |")
+    return "\n".join(rows)
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("case", type=pathlib.Path)
@@ -296,6 +325,7 @@ def main(argv=None):
         print(f"  stress across layers {r['across']:.1f} MPa at {r['across_at']}; along layers {r['along']:.1f} MPa at {r['along_at']}")
         print(f"  force per load {[round(f, 1) for f in r['load']]} N; mean movement {r['shift']} mm; grid change {r['change']:.0%}")
         print(f"  low limit reached at {r['load_factor']:.2f} x this load")
+    print("\n" + table(case, results))
     print("\nEstimate only: print one and test it. Not included: heat, repeated use, drops, moisture, print defects, stress inside the infill.")
     if any(r["verdict"] == "UNRELIABLE" for r in results):
         return 2
