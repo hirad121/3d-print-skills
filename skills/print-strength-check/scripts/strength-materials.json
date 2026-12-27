@@ -1,0 +1,9 @@
+{
+  "esun-pla-plus": {
+    "modulus": 2888,
+    "poisson": 0.35,
+    "across": [15.6, 31.2],
+    "along": [27, 53.3],
+    "source": "High limits and modulus: eSUN PLA+ data sheet, printed test bars, read 2026-12-27. Low limits are a safety choice: half the data sheet across layers; along layers the 27 MPa of another PLA+ (PolyTerra data sheet). Poisson: usual PLA value, not verified. No break test yet."
+  }
+}

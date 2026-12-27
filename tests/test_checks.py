@@ -126,6 +126,11 @@ class RepoTest(Base):
     def test_this_repo_is_clean(self):
         self.assertEqual(check_repo.check(ROOT), [])
 
+    def test_both_model_readers_are_the_same_file(self):
+        # Each skill installs alone, so the reader exists twice.
+        copies = [(ROOT / "skills" / s / "scripts/check_model.py").read_bytes() for s in ("3d-print-flow", "print-strength-check")]
+        self.assertEqual(*copies)
+
     def test_seeded_leaks_and_breaks(self):
         # Built from pieces so this file does not trip the check itself.
         seeds = {
