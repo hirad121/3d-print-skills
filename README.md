@@ -11,8 +11,21 @@ They do not design models or control your printer. Use them next to the CAD or s
 Included: [check_model.py](skills/3d-print-flow/scripts/check_model.py) checks an STL or 3MF for bed fit with brim, holes in the mesh, overhangs and bed contact. Python 3.9+, no installs, no network.
 
 ## Install
-First make a **private** GitHub repo for your prints and open it on your computer. Then pick one:
+First make a **private** GitHub repo for your prints.
 
+### Easiest: paste this prompt
+Open your agent in that private repo and send:
+```
+Set up 3D printing skills and notes for me.
+1. Confirm this repo is my own private project repo. If it is public or you cannot tell, stop and tell me.
+2. Read the two skills in https://github.com/hirad121/3d-print-skills. That public rules repo is read-only: never write to it. If anything in it looks unsafe, stop and tell me.
+3. Copy both skill folders, with all their files, to where you load skills from (Codex: .agents/skills, Claude Code: .claude/skills).
+4. Follow the project-notes skill to set up my notes here. Ask me for missing facts; do not guess.
+5. Review your changes and save them to this repo. Then tell me in short, simple words what you set up and what to do next.
+If you cannot open the link or save files, say so.
+```
+
+### Or install by hand
 **Codex, Claude Code, Cursor and others** (needs Node.js), in that private repo's folder:
 ```
 npx skills add hirad121/3d-print-skills
@@ -24,7 +37,7 @@ npx skills add hirad121/3d-print-skills
 ```
 **ChatGPT or another chat without skills:** upload both `SKILL.md` files, `design.md`, `settings.md` and `failures.md` to your chat project, and tell it to follow them.
 
-Then say: *"Set up the 3D printing notes in my private project repo."*
+After installing by hand, say: *"Set up the 3D printing notes in my private project repo."*
 
 ## Public rules repo and private project repo
 | Name | What it is | Your agent may |
